@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ReNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom animation for floating shapes */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(10px, 20px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        @keyframes float-reverse {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(-10px, -20px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .float-animation-1 {
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .float-animation-2 {
+            animation: float-reverse 18s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-green': '#A2E6BC',
+                        'light-green': '#E0F2E9',
+                        'dark-green': '#69B69B',
+                        'soft-yellow': '#FFEB99',
+                        'dark-blue-text': '#2B4162',
+                        'light-purple': '#D9D7F1',
+                        'soft-pink': '#FFC4E1',
+                        'pastel-blue': '#B2D8E4',
+                        'light-blue': '#E0EFFF',
+                        'dark-blue': '#2E618B',
+                        'light-pink': '#FEE2E2',
+                    },
+                }
+            }
+        }
+        
+        function handleSearch() {
+            const searchQuery = document.getElementById('search-input').value;
+            console.log("Searching for: " + searchQuery);
+            // You can add your search logic here, like redirecting to a search results page.
+        }
+    </script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4 overflow-hidden bg-black">
+
+    <!-- Background Shapes -->
+    <div class="absolute w-56 h-56 bg-yellow-400 rounded-full opacity-40 top-10 -left-16 float-animation-1"></div>
+    <div class="absolute w-72 h-72 bg-yellow-300 rounded-full opacity-50 bottom-10 -right-20 float-animation-2"></div>
+    <div class="absolute w-48 h-48 bg-yellow-400 rounded-full opacity-30 top-1/3 left-1/4 float-animation-1"></div>
+    <div class="absolute w-64 h-64 bg-yellow-300 rounded-full opacity-40 bottom-1/4 right-1/3 float-animation-2"></div>
+    <div class="absolute w-80 h-80 bg-yellow-400 rounded-full opacity-30 -bottom-20 left-1/2 float-animation-2"></div>
+    <div class="absolute w-60 h-60 bg-yellow-300 rounded-full opacity-50 top-20 right-10 float-animation-1"></div>
+
+    <div class="w-full max-w-2xl text-center z-10">
+        <div class="mb-8">
+            <div class="flex items-center justify-center space-x-4">
+                <!-- Leaf SVG Logo -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.34 2.11c-.7-.7-.84-1.12-1.39-1.67-.54-.54-.97-.69-1.67-1.39-1.92-1.92-5.46-3.8-7.96-1.3s-1.89 6.04 0 7.96c1.92 1.92 5.46 3.8 7.96 1.3s1.89-6.04 0-7.96zM12 21c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                </svg>
+                <h1 class="text-6xl font-extrabold text-white">ReNest</h1>
+            </div>
+            <p class="mt-4 text-white text-2xl font-semibold">Sustainable Finds, New Beginnings</p>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="mt-8 mb-8 w-full max-w-xl mx-auto flex rounded-full bg-white shadow-xl overflow-hidden">
+            <input id="search-input" type="text" placeholder="Search for items..." class="w-full px-6 py-4 text-gray-800 focus:outline-none">
+            <button onclick="handleSearch()" class="px-6 bg-yellow-400 text-black font-bold hover:bg-yellow-500 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2">
+                Search
+            </button>
+        </div>
+
+        <p class="text-gray-300 text-lg mb-8 max-w-lg mx-auto">
+            Discover pre-loved treasures and give them a new life. ReNest is your marketplace for second-hand items that are good for your wallet and the planet.
+        </p>
+
+        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6">
+            <a href="product.html" class="w-full md:w-auto bg-yellow-400 text-black font-bold text-lg py-4 px-8 rounded-lg shadow-md hover:bg-yellow-500 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2">
+                Shop Now
+            </a>
+            <a href="#" class="w-full md:w-auto text-yellow-400 font-semibold text-lg py-4 px-8 rounded-lg border-2 border-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors duration-300">
+                Sell an Item
+            </a>
+        </div>
+        
+        <div class="mt-8 text-sm text-gray-500">
+            <a href="2login.html" class="text-gray-400 hover:underline mx-2">Login</a> | <a href="2signup.html" class="text-gray-400 hover:underline mx-2">Sign Up</a>
+        </div>
+    </div>
+     <a href="login.html">
+     <a href="signup.html">
+
+
+</body>
+
+</html>

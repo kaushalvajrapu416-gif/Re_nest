@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReNest Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom animation for floating shapes */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(10px, 20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        @keyframes float-reverse {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-10px, -20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .float-animation-1 {
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .float-animation-2 {
+            animation: float-reverse 18s ease-in-out infinite;
+        }
+
+        /* Loading spinner animation */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #f3f3f3;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-yellow': '#FFEB99',
+                        'light-green': '#E0F2E9',
+                    },
+                }
+            }
+        }
+
+        function handleCartClick() {
+			window.location.href = "cartpage.html";
+            console.log("Cart icon clicked!");
+        }
+
+        function handleAddToCart(productName) {
+            console.log(`Adding ${productName} to cart.`);
+        }
+
+        // Define the products with prompts for image generation
+        const products = [{
+            name: "Vintage Armchair",
+            price: "₹4,500",
+            imagePrompt: "a vintage-style armchair in a cozy room, photorealistic, high-quality, product photo"
+        }, {
+            name: "Classic Book Set",
+            price: "₹1,500",
+            imagePrompt: "a stack of classic books with worn covers, photorealistic, product photo"
+        }, {
+            name: "Woven Basket",
+            price: "₹900",
+            imagePrompt: "a rustic, hand-woven basket, natural light, high detail, product photo"
+        }, {
+            name: "Handmade Vase",
+            price: "₹2,400",
+            imagePrompt: "a beautifully decorated, handmade ceramic vase, close-up, high-quality product photo"
+        }, {
+            name: "Vintage Jacket",
+            price: "₹2,100",
+            imagePrompt: "a vintage denim jacket on a hanger, product photo, clean background"
+        }, {
+            name: "Cozy Knit Blanket",
+            price: "₹1,800",
+            imagePrompt: "a cozy, hand-knitted wool blanket on a bed, soft light, photorealistic"
+        }, {
+            name: "Mid-Century Modern Lamp",
+            price: "₹3,900",
+            imagePrompt: "a sleek, mid-century modern table lamp, on a wooden table, product photo"
+        }, {
+            name: "Decorative Wall Mirror",
+            price: "₹2,800",
+            imagePrompt: "a decorative wall mirror with a carved frame, product photo, clean white background"
+        }, {
+            name: "Terracotta Plant Pot",
+            price: "₹650",
+            imagePrompt: "a simple terracotta plant pot with a small plant, product photo, macro shot"
+        }, {
+            name: "Vintage Leather Bag",
+            price: "₹3,200",
+            imagePrompt: "a classic, well-worn vintage leather bag, product photo, high detail"
+        }, {
+            name: "Antique Table Lamp",
+            price: "₹2,900",
+            imagePrompt: "an antique bronze table lamp with a cloth shade, product photo"
+        }, {
+            name: "Used Skateboard",
+            price: "₹1,200",
+            imagePrompt: "a used skateboard with some scuffs, colorful design, product photo"
+        }, {
+            name: "Vintage Record Player",
+            price: "₹5,500",
+            imagePrompt: "a retro-style record player, wood grain finish, product photo"
+        }, {
+            name: "Hand-painted Canvas",
+            price: "₹1,800",
+            imagePrompt: "a small, hand-painted abstract canvas, hung on a white wall, product photo"
+        }, {
+            name: "Set of Wooden Coasters",
+            price: "₹750",
+            imagePrompt: "a set of four carved wooden coasters on a table, product photo"
+        }, ];
+
+        async function generateImage(prompt, maxRetries = 5, retryDelay = 1000) {
+            const apiKey = ""; // API key is provided at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+            const payload = {
+                instances: [{
+                    prompt: prompt
+                }],
+                parameters: {
+                    "sampleCount": 1
+                }
+            };
+
+            let attempts = 0;
+            while (attempts < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429) { // Too Many Requests
+                            throw new Error('Rate limit exceeded. Retrying...');
+                        } else {
+                            throw new Error(`API error: ${response.statusText || 'Unknown error'}`);
+                        }
+                    }
+
+                    const result = await response.json();
+                    const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+
+                    if (base64Data) {
+                        return `data:image/png;base64,${base64Data}`;
+                    } else {
+                        throw new Error('No image data in response.');
+                    }
+                } catch (error) {
+                    console.error(`Attempt ${attempts + 1} failed:`, error.message);
+                    attempts++;
+                    if (attempts < maxRetries) {
+                        await new Promise(res => setTimeout(res, retryDelay * Math.pow(2, attempts)));
+                    } else {
+                        console.error('Max retries reached. Failing.');
+                        return null; // Return null on final failure
+                    }
+                }
+            }
+        }
+
+        async function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = `
+                <div id="loading-spinner" class="col-span-full flex flex-col items-center justify-center p-8 text-center text-gray-300">
+                    <div class="spinner mb-4"></div>
+                    <p class="text-xl">Generating amazing pictures...</p>
+                </div>
+            `;
+
+            const imagePromises = products.map(p => generateImage(p.imagePrompt));
+            let images = await Promise.all(imagePromises);
+
+            // Filter out any failed image generations and fall back to placeholders if needed
+            images = images.map(img => img || "https://placehold.co/400x300/F2F2F2/737373?text=Image+Failed");
+
+            // Hide the main loading spinner
+            document.getElementById('loading-spinner').style.display = 'none';
+
+            let productsHtml = '';
+            products.forEach((product, index) => {
+                const imageUrl = images[index];
+                productsHtml += `
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img id="product-img-${index}" src="${imageUrl}" alt="${product.name}" class="w-full h-48 object-cover">
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-white">${product.name}</h3>
+                            <p class="text-yellow-400 font-bold text-xl mt-2">${product.price}</p>
+                            <div class="flex flex-col space-y-2 mt-4">
+                                <button onclick="handleAddToCart('${product.name}')" class="w-full bg-yellow-400 text-black font-bold py-2 px-4 rounded-full hover:bg-yellow-500 transition-colors duration-300">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = productsHtml;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</head>
+
+<body class="bg-black text-white min-h-screen p-4">
+
+    <!-- Background Shapes -->
+    <div class="fixed w-56 h-56 bg-yellow-400 rounded-full opacity-40 top-10 -left-16 float-animation-1"></div>
+    <div class="fixed w-72 h-72 bg-yellow-300 rounded-full opacity-50 bottom-10 -right-20 float-animation-2"></div>
+    <div class="fixed w-48 h-48 bg-yellow-400 rounded-full opacity-30 top-1/3 left-1/4 float-animation-1"></div>
+    <div class="fixed w-64 h-64 bg-yellow-300 rounded-full opacity-40 bottom-1/4 right-1/3 float-animation-2"></div>
+    <div class="fixed w-80 h-80 bg-yellow-400 rounded-full opacity-30 -bottom-20 left-1/2 float-animation-2"></div>
+    <div class="fixed w-60 h-60 bg-yellow-300 rounded-full opacity-50 top-20 right-10 float-animation-1"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Header with Logo and Cart Icon -->
+        <header class="flex justify-between items-center py-6">
+            <div class="flex items-center space-x-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.34 2.11c-.7-.7-.84-1.12-1.39-1.67-.54-.54-.97-.69-1.67-1.39-1.92-1.92-5.46-3.8-7.96-1.3s-1.89 6.04 0 7.96c1.92 1.92 5.46 3.8 7.96 1.3s1.89-6.04 0-7.96zM12 21c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                </svg>
+                <h1 class="text-3xl font-extrabold text-white">ReNest</h1>
+            </div>
+            <div onclick="handleCartClick()" class="cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400 hover:text-yellow-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.5 13.5c.82 0 1.5-.67 1.5-1.5s-.68-1.5-1.5-1.5-1.5.67-1.5 1.5.68 1.5 1.5 1.5zM6 18c-1.1 0-1.99.9-1.99 2S4.9 22 6 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-3h11.9c.7 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25H6.25c-.7 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25h14.7c.36 0 .7.18.9.48.2.3.24.69.1 1.05l-2.75 7.72c-.22.61-.8.95-1.42.95H7.1l-1.6 4H2.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h2.6l1.24-3.1L5.9 8.5c-.15-.36-.08-.75.21-1.01.29-.26.69-.34 1.05-.22l2.75 1.01L14.7 13.9c.28.1.58.15.89.15h.01c.72 0 1.34-.48 1.55-1.19l2.75-7.72c.22-.61.8-.95 1.42-.95H22.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5h-2.5c-.7 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25h-14.7c-.36 0-.7-.18-.9-.48-.2-.3-.24-.69-.1-1.05l2.75-7.72c.22-.61.8-.95 1.42-.95h16.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5h-16.5c-.7 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25h14.7c.36 0 .7.18.9.48.2.3.24.69.1 1.05l-2.75 7.72c-.22.61-.8.95-1.42.95H7.1l-1.6 4H2.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h2.6l1.24-3.1z" />
+                </svg>
+            </div>
+        </header>
+
+        <main class="mt-8">
+            <h2 class="text-4xl font-bold text-center mb-12">Browse Our Second-Hand Finds</h2>
+
+            <!-- Categories Section -->
+            <section class="mt-8 py-8 mb-8">
+                <h2 class="text-3xl font-bold text-center mb-10 text-white">Shop by Category</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
+
+                    <!-- Category Card 1 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Furniture</h3>
+                    </a>
+
+                    <!-- Category Card 2 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Apparel</h3>
+                    </a>
+
+                    <!-- Category Card 3 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Home Decor</h3>
+                    </a>
+
+                    <!-- Category Card 4 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Books & Media</h3>
+                    </a>
+
+                    <!-- Category Card 5 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Electronics</h3>
+                    </a>
+
+                    <!-- Category Card 6 -->
+                    <a href="#" class="bg-gray-800 p-6 rounded-lg text-center shadow-xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold text-yellow-500">Sports & Outdoors</h3>
+                    </a>
+
+                </div>
+            </section>
+
+            <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Products will be dynamically inserted here by JavaScript -->
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

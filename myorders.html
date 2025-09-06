@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReNest | My Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom animation for floating shapes */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(10px, 20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        @keyframes float-reverse {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-10px, -20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .float-animation-1 {
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .float-animation-2 {
+            animation: float-reverse 18s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-yellow': '#FFEB99',
+                        'light-green': '#E0F2E9',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-black text-white min-h-screen p-4">
+
+    <!-- Background Shapes -->
+    <div class="fixed w-56 h-56 bg-yellow-400 rounded-full opacity-40 top-10 -left-16 float-animation-1"></div>
+    <div class="fixed w-72 h-72 bg-yellow-300 rounded-full opacity-50 bottom-10 -right-20 float-animation-2"></div>
+    <div class="fixed w-48 h-48 bg-yellow-400 rounded-full opacity-30 top-1/3 left-1/4 float-animation-1"></div>
+    <div class="fixed w-64 h-64 bg-yellow-300 rounded-full opacity-40 bottom-1/4 right-1/3 float-animation-2"></div>
+    <div class="fixed w-80 h-80 bg-yellow-400 rounded-full opacity-30 -bottom-20 left-1/2 float-animation-2"></div>
+    <div class="fixed w-60 h-60 bg-yellow-300 rounded-full opacity-50 top-20 right-10 float-animation-1"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Header with Logo and Title -->
+        <header class="flex justify-between items-center py-6">
+            <div class="flex items-center space-x-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.34 2.11c-.7-.7-.84-1.12-1.39-1.67-.54-.54-.97-.69-1.67-1.39-1.92-1.92-5.46-3.8-7.96-1.3s-1.89 6.04 0 7.96c1.92 1.92 5.46 3.8 7.96 1.3s1.89-6.04 0-7.96zM12 21c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                </svg>
+                <h1 class="text-3xl font-extrabold text-white">ReNest</h1>
+            </div>
+            <a href="cart_page.html" class="cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400 hover:text-yellow-500 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.5 13.5c.82 0 1.5-.67 1.5-1.5s-.68-1.5-1.5-1.5-1.5.67-1.5 1.5.68 1.5 1.5 1.5zM6 18c-1.1 0-1.99.9-1.99 2S4.9 22 6 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-3h11.9c.7 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25H6.25c-.7 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25h14.7c.36 0 .7.18.9.48.2.3.24.69.1 1.05l-2.75 7.72c-.22.61-.8.95-1.42.95H7.1l-1.6 4H2.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h2.6l1.24-3.1L5.9 8.5c-.15-.36-.08-.75.21-1.01.29-.26.69-.34 1.05-.22l2.75 1.01L14.7 13.9c.28.1.58.15.89.15h.01c.72 0 1.34-.48 1.55-1.19l2.75-7.72c.22-.61.8-.95 1.42-.95H22.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5h-2.5c-.7 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25h-14.7c-.36 0-.7-.18-.9-.48-.2-.3-.24-.69-.1-1.05l2.75-7.72c.22-.61.8-.95 1.42-.95h16.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5h-16.5c-.7 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25h14.7c.36 0 .7.18.9.48.2.3.24.69.1 1.05l-2.75 7.72c.22-.61.8-.95 1.42-.95H7.1l-1.6 4H2.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h2.6l1.24-3.1z" />
+                </svg>
+            </a>
+        </header>
+
+        <h1 class="text-4xl lg:text-5xl font-extrabold text-white text-center mb-10">My Orders</h1>
+
+        <!-- Order History Section -->
+        <div class="space-y-8">
+
+            <!-- Order 1 -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-yellow-400">Order #1001</h3>
+                    <span class="text-sm text-gray-400">Placed on: October 26, 2024</span>
+                </div>
+                <div class="space-y-4">
+                    <!-- Item 1 in Order -->
+                    <div class="flex items-center space-x-4">
+                        <img src="https://placehold.co/100x100/FFEB99/2B2B2B?text=Vintage+Chair" alt="Vintage Chair" class="rounded-lg w-16 h-16 object-cover">
+                        <div class="flex-grow">
+                            <p class="text-lg font-semibold text-white">Vintage Wooden Chair</p>
+                            <p class="text-gray-400">Quantity: 1</p>
+                        </div>
+                        <p class="text-lg font-bold text-yellow-400">₹7,500</p>
+                    </div>
+                    <!-- Item 2 in Order -->
+                    <div class="flex items-center space-x-4">
+                        <img src="https://placehold.co/100x100/FFEB99/2B2B2B?text=Old+Books" alt="Old Books" class="rounded-lg w-16 h-16 object-cover">
+                        <div class="flex-grow">
+                            <p class="text-lg font-semibold text-white">Classic Book Collection</p>
+                            <p class="text-gray-400">Quantity: 1</p>
+                        </div>
+                        <p class="text-lg font-bold text-yellow-400">₹2,000</p>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-6 pt-4 flex justify-between items-center">
+                    <span class="text-xl font-bold text-white">Order Total:</span>
+                    <span class="text-2xl font-bold text-yellow-400">₹9,500</span>
+                </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-yellow-400">Order #1002</h3>
+                    <span class="text-sm text-gray-400">Placed on: September 15, 2024</span>
+                </div>
+                <div class="space-y-4">
+                    <!-- Item 1 in Order -->
+                    <div class="flex items-center space-x-4">
+                        <img src="https://placehold.co/100x100/FFEB99/2B2B2B?text=Antique+Lamp" alt="Antique Lamp" class="rounded-lg w-16 h-16 object-cover">
+                        <div class="flex-grow">
+                            <p class="text-lg font-semibold text-white">Antique Desk Lamp</p>
+                            <p class="text-gray-400">Quantity: 1</p>
+                        </div>
+                        <p class="text-lg font-bold text-yellow-400">₹1,800</p>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-6 pt-4 flex justify-between items-center">
+                    <span class="text-xl font-bold text-white">Order Total:</span>
+                    <span class="text-2xl font-bold text-yellow-400">₹1,800</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
